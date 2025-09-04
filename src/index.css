@@ -1,67 +1,45 @@
 @import "tailwindcss";
-:root{
+
+:root {
   font-family: Arial, Helvetica, sans-serif;
-  background:linear-gradient( rgb(41, 41, 229), rgb(196, 24, 24), rgb(20, 130, 26));
-  margin-left: 33%;
+  background: linear-gradient(rgb(41, 41, 229), rgb(196, 24, 24), rgb(20, 130, 26));
   color: white;
-}
-.div{
-border-radius: 10px;
-text-align: center;
-margin-top: 50px;
-border: 1px solid black;
-height: 500px;
-width: 400px;
-background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0,0,0,0.5));
+  margin: 0; /* remove fixed margin-left */
+  padding: 0;
 }
 
-.todolist{
+/* Container */
+.div {
+  border-radius: 10px;
+  text-align: center;
+  margin: 50px auto;  /* center horizontally */
+  border: 1px solid black;
+  height: auto; /* allow to grow with content */
+  width: 90%;   /* flexible width */
+  max-width: 400px; /* prevent it from getting too wide */
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0,0,0,0.5));
+  padding: 20px;
+}
+
+/* Heading */
+.todolist {
   font-weight: 800;
-  margin: 30px;
-  font-size: 30px;
+  margin: 30px 0;
+  font-size: 24px;
 }
 
-.add-button{
+/* Buttons */
+.add-button {
   border: 1px solid white;
   cursor: pointer;
-  padding: 5px 10px;
+  padding: 6px 12px;
   border-radius: 5px;
   background: linear-gradient(to right, rgb(122, 122, 214), rgb(202, 96, 96));
   color: black;
   margin-left: 10px;
 }
 
-ol{
-  margin: 10px;
-  padding: 0;
-}
-
-li{
-  padding: 5px;
-  background-color: gray;
-  margin-bottom: 10px;
-  border: 3px solid black;
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-}
-
-input{
-  padding: 5px;
-  border-radius: 5px;
-  border: 2px solid black;
-  width: 200px;
-}
-
-.text{
-  margin-right: 50px;
-  font-size: 23px;
-  font-weight: 600;
-  flex: 1;
-  color: black;
-}
-
-.delete-button{
+.delete-button {
   background-color: rgba(229, 9, 9, 0.808);
   border-radius: 2px;
   color: white;
@@ -69,20 +47,104 @@ input{
   padding: 5px 8px;
 }
 
-.up-button{
- font-size: 23px;
- margin: 1px 4px;
- cursor: pointer;
- border: 1px solid black;
- border-radius: 3px;
- background: radial-gradient(circle, red, blue);
+.up-button,
+.down-button {
+  font-size: 20px;
+  margin: 1px 4px;
+  cursor: pointer;
+  border: 1px solid black;
+  border-radius: 3px;
+  background: radial-gradient(circle, red, blue);
 }
 
-.down-button{
-   font-size: 23px;
- margin: 1px 4px;
- cursor: pointer;
- border: 1px solid black;
- border-radius: 3px;
- background: radial-gradient(circle, red, blue);
+/* List */
+ol {
+  margin: 10px;
+  padding: 0;
+}
+
+li {
+  padding: 6px;
+  background-color: gray;
+  margin-bottom: 10px;
+  border: 3px solid black;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.text {
+  margin-right: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  flex: 1;
+  color: black;
+}
+
+/* Input */
+input {
+  padding: 6px;
+  border-radius: 5px;
+  border: 2px solid black;
+  width: 60%; /* flexible input width */
+  max-width: 250px;
+}
+
+/* 📱 Media Queries */
+@media (max-width: 768px) {
+  .div {
+    width: 95%;
+    margin: 20px auto;
+  }
+
+  .todolist {
+    font-size: 20px;
+  }
+
+  .text {
+    font-size: 16px;
+  }
+
+  input {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .add-button {
+    display: block;
+    width: 100%;
+    margin: 10px 0 0 0;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .delete-button,
+  .up-button,
+  .down-button {
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .todolist {
+    font-size: 18px;
+  }
+
+  .text {
+    font-size: 14px;
+  }
+
+  input {
+    font-size: 14px;
+    padding: 5px;
+  }
+
+  .add-button {
+    font-size: 14px;
+    padding: 5px;
+  }
 }
